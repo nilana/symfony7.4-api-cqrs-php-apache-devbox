@@ -3,19 +3,23 @@
 namespace App\Repository;
 
 use App\Entity\Seller;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use App\Repository\BaseRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Seller>
+ * @extends BaseRepository<Seller>
  */
-class SellerRepository extends ServiceEntityRepository
+class SellerRepository extends BaseRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Seller::class);
+        parent::__construct($registry);
     }
 
+    protected function getEntityClass(): string
+    {
+        return Seller::class;
+    }
     //    /**
     //     * @return Seller[] Returns an array of Seller objects
     //     */

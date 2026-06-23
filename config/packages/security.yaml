@@ -30,6 +30,7 @@ security:
             jwt: ~
 
     access_control:
+        - { path: ^/api/doc,      roles: PUBLIC_ACCESS }
         - { path: ^/api/v1/login, roles: PUBLIC_ACCESS }
         - { path: ^/api/v1/register, roles: PUBLIC_ACCESS }
         - { path: ^/api, roles: ROLE_SELLER }

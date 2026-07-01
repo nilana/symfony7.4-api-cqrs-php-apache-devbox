@@ -10,9 +10,13 @@ nelmio_api_doc:
             - ^/api/v1/(?!/doc$) # Accepts routes under /api except /api/doc
     models:
         names:
-            - { alias: ProductListResponse,    type: App\Controller\API\V1\Model\Product\Response\ProductListResponse }
-            - { alias: ProductResponse,         type: App\Controller\API\V1\Model\Product\Response\ProductResponse }
-            - { alias: CreateProductRequest,    type: App\Controller\API\V1\Model\Product\Request\CreateProductRequest }
-            - { alias: UpdateProductRequest,    type: App\Controller\API\V1\Model\Product\Request\UpdateProductRequest }
-            - { alias: RegisterSellerRequest,   type: App\Controller\API\V1\Model\Auth\Request\RegisterSellerRequest }
-            - { alias: RegisterSellerResponse,  type: App\Controller\API\V1\Model\Auth\Response\RegisterSellerResponse }
+            # Auth
+            - { alias: LoginSellerRequest,   type: App\Controller\API\V1\Model\Auth\Request\LoginSellerRequest }
+            - { alias: LoginSellerResponse,  type: App\Controller\API\V1\Model\Auth\Response\LoginSellerResponse }
+            - { alias: RegisterSellerRequest, type: App\Controller\API\V1\Model\Auth\Request\RegisterSellerRequest }
+            - { alias: RegisterSellerResponse, type: App\Controller\API\V1\Model\Auth\Response\RegisterSellerResponse }
+            # Product
+            - { alias: CreateProductRequest,  type: App\Controller\API\V1\Model\Product\Request\CreateProductRequest }
+            - { alias: UpdateProductRequest,  type: App\Controller\API\V1\Model\Product\Request\UpdateProductRequest }
+            - { alias: ProductResponse,       type: App\Controller\API\V1\Model\Product\Response\ProductResponse }
+            - { alias: ProductListResponse,   type: App\Controller\API\V1\Model\Product\Response\ProductListResponse }

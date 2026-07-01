@@ -93,4 +93,26 @@ class AuthController extends AbstractController
             $result->code()
         );
     }
+
+    #[Route('/login', name: 'api_v1_login_doc', methods: ['POST'])]
+    #[OA\Post(
+        path: '/api/v1/login',
+        summary: 'Login as a seller',
+        description: 'Authenticates a seller and returns a JWT token. Handled by Symfony security firewall.'
+    )]
+    #[OA\RequestBody(
+        required: true,
+        content: new OA\JsonContent(ref: '#/components/schemas/LoginSellerRequest')
+    )]
+    #[OA\Response(
+        response: 200,
+        description: 'Login successful',
+        content: new OA\JsonContent(ref: '#/components/schemas/LoginSellerResponse')
+    )]
+    #[OA\Response(response: 401, description: 'Invalid credentials')]
+    public function login(): void
+    {
+        // Handled by Symfony security firewall
+        // This method exists only for OpenAPI documentation
+    }
 }
